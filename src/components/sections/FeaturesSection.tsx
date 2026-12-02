@@ -14,52 +14,59 @@ interface Feature {
 
 const features: Feature[] = [
   {
-    id: 'ai-chat',
-    title: 'AI Chat',
-    description: 'Talk to your business data in natural language — ask questions, get instant answers and insights powered by AI.',
-    image: '/ai-chat-desktop.jpeg',
-    mobileImage: '/ai-chat-mobile.jpeg'
-  },
-  {
     id: 'pos',
     title: 'Point of Sale',
-    description: 'Fast, intuitive POS built for high-volume sales across multiple branches.',
+    description: 'Give each sale the attention it deserves. Build orders, choose variants, record payments and issue receipts from a familiar checkout.',
     image: '/pos.png',
     mobileImage: '/mobile-pos.png',
   },
   {
     id: 'customer-app',
     title: 'Customer App',
-    description: 'Let your customers browse products, place orders, and pay — all from their phone via QR code.',
+    description: 'Stay within reach of your customers. Let them browse your products, place orders and pay from their phone through your ordering link or QR code.',
     image: '/pos.png',
     mobileImage: '/customer-app.png',
   },
   {
     id: 'inventory',
     title: 'Inventory Management',
-    description: 'Track stock levels in real-time, get AI-powered low-stock predictions, and manage transfers between branches.',
+    description: 'Know what is on the shelf and where it moved. Follow purchases, stock levels and branch transfers, with product history when you need the details.',
     image: '/inventory-desktop.png',
     mobileImage: '/inventory-mobile.png',
   },
   {
     id: 'analytics',
-    title: 'AI Analytics',
-    description: 'AI-powered insights that show you what\'s selling, peak hours, and growth opportunities — before you even ask.',
+    title: 'Sales Insights',
+    description: 'Make your next decision with a clearer view of sales, returns and product performance, instead of relying on memory.',
     image: '/dashboard.png',
+  },
+  {
+    id: 'multi-company',
+    title: 'Multiple Companies',
+    description: 'Your next venture can stay in the same account. Create separate companies for different businesses, each with its own products, team, stock and reports.',
+    image: '/multi-branch-desktop.png',
+    mobileImage: '/multi-branch-mobile.png',
   },
   {
     id: 'multi-branch',
     title: 'Multi-Branch',
-    description: 'Manage all your locations from one dashboard — pricing, stock, and staff.',
+    description: 'Keep every location in view. Manage pricing, stock and staff across the branches of each company, even when you are away from the counter.',
     image: '/multi-branch-desktop.png',
     mobileImage: '/multi-branch-mobile.png',
   },
   {
     id: 'reports',
     title: 'Performance Reports',
-    description: 'Automated reports for inventory, sales, customers, and financials — no spreadsheets needed.',
+    description: 'Finish the day with a clearer picture. Review sales, returns, expenses and inventory records to understand how your business is doing.',
     image: '/report-desktop.png',
     mobileImage: '/report-mobile.png',
+  },
+  {
+    id: 'ai-chat',
+    title: 'AI Chat',
+    description: 'Have a question about your business data? Ask in everyday language and use the answer to explore what needs your attention.',
+    image: '/ai-chat-desktop.jpeg',
+    mobileImage: '/ai-chat-mobile.jpeg',
   },
 ];
 
@@ -69,24 +76,24 @@ export default function FeaturesSection() {
   return (
     <section
       id="products"
-      className="py-10 md:py-14 lg:py-16 px-4 sm:px-6 md:px-8 bg-white"
+      className="scroll-mt-24 py-10 md:py-14 lg:py-16 px-4 sm:px-6 md:px-8 bg-white"
     >
       <div className="mx-auto max-w-7xl">
         {/* Section header - left aligned, editorial style */}
         <div className="flex flex-col items-center text-center md:flex-row md:items-end md:justify-between md:text-left mb-10 md:mb-14 gap-4">
           <div className="max-w-xl">
             <h2 className="text-2xl sm:text-3xl md:text-[36px] text-black leading-[1.2] font-normal">
-              All you need to run <span className="text-blue-600">AI-powered</span> businesses
+              The everyday details.<br />A <span className="text-blue-600">clearer picture.</span>
             </h2>
             <p className="mt-3 text-sm text-neutral-500 leading-relaxed">
-              From point of sale to analytics — one platform, zero complexity.
+              Practical tools to help you serve customers, account for stock and understand your businesses.
             </p>
           </div>
           <a
-            href={process.env.NEXT_PUBLIC_SIGN_IN_URL || "https://luxeai.anasatech.com"}
+            href="#cta"
             className="inline-flex items-center gap-3 bg-black text-white text-base font-medium pl-7 pr-3 py-2.5 rounded-full hover:bg-neutral-800 transition-colors shrink-0"
           >
-            Get Started
+            Request a demo
             <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white text-black">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
@@ -122,7 +129,7 @@ export default function FeaturesSection() {
                   </div>
                   {isActive && (
                     <motion.p
-                      initial={{ opacity: 0, height: 0 }}
+                      initial={false}
                       animate={{ opacity: 1, height: 'auto' }}
                       className="mt-1.5 text-sm text-neutral-500 leading-relaxed"
                     >
@@ -139,7 +146,7 @@ export default function FeaturesSection() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeFeature.id}
-                initial={{ opacity: 0, y: 10 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.3 }}
@@ -222,7 +229,7 @@ export default function FeaturesSection() {
           <AnimatePresence mode="wait">
             <motion.div
               key={activeFeature.id}
-              initial={{ opacity: 0 }}
+              initial={false}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}

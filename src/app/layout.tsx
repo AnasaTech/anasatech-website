@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Geist_Mono, Poppins } from "next/font/google";
-import Script from "next/script";
+import { pageMetadata } from '@/lib/seo';
+import AnalyticsConsent from '@/components/layout/AnalyticsConsent';
 import "./globals.css";
 
 const inter = Inter({
@@ -30,23 +31,13 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Luxe AI | One Platform for Your Entire Business",
-  description:
-    "Luxe AI brings together POS, delivery, and HR management in one intelligent platform. Built for businesses that want to grow smarter.",
-  openGraph: {
-    title: "Luxe AI | One Platform for Your Entire Business",
-    description:
-      "Manage sales, deliveries, and your team — all powered by AI.",
-    siteName: "Luxe AI",
-    type: "website",
-  },
+  ...pageMetadata('Luxe AI | Every Business You Build, in One Place',
+    "Feel more in control of the businesses you've built. Manage sales, stock, teams and reports across separate companies and branches with Luxe AI.", '/'),
   icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/favicon-16x16.png", sizes: "16x16" },
-      { url: "/favicon-32x32.png", sizes: "32x32" },
-    ],
+    icon: [{ url: '/favicon.ico', sizes: 'any' }, { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' }],
+    apple: '/apple-touch-icon.png',
   },
+  manifest: '/site.webmanifest',
 };
 
 export default function RootLayout({
@@ -54,34 +45,15 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        {gaId && (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-              strategy="afterInteractive"
-            />
-            <Script id="google-analytics" strategy="afterInteractive">
-              {`
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '${gaId}', {
-                  page_path: window.location.pathname,
-                });
-              `}
-            </Script>
-          </>
-        )}
-      </head>
+    <html lang="en" data-scroll-behavior="smooth">
       <body
         className={`${inter.variable} ${geistMono.variable} ${poppins.variable} font-sans antialiased`}
       >
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:p-3 focus:text-black">Skip to content</a>
         {children}
+        <AnalyticsConsent measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
       </body>
     </html>
   );

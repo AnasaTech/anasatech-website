@@ -87,7 +87,7 @@ export default function PrivacyContent() {
                 <p><strong>Registered Name:</strong> Kintari Technologies Limited</p>
                 <p><strong>Trading As:</strong> Anasatech</p>
                 <p><strong>Location:</strong> Accra, Ghana</p>
-                <p><strong>Contact:</strong> info@anasatech.com</p>
+                <p><strong>Contact:</strong> support@anasatech.com</p>
               </div>
             </section>
 
@@ -165,7 +165,7 @@ export default function PrivacyContent() {
 
               <h3 className="text-base font-semibold text-black mt-6 mb-2">Cookies & Analytics</h3>
               <p className="text-[15px] text-neutral-700 leading-relaxed">
-                Our application uses a <strong>session cookie solely to maintain your authenticated session</strong>. We do not use tracking cookies. We use Google Analytics on our marketing website to understand traffic patterns — this collects anonymized usage data subject to Google&apos;s privacy policy.
+                Our application uses a <strong>session cookie to maintain your authenticated session</strong>. On this marketing website, optional Google Analytics is loaded only when you accept analytics cookies. It helps us understand page visits and website usage and may process browser, device and network information under Google&apos;s privacy policy. You can reject analytics and still use the website, or change your choice through the Privacy choices link in the footer.
               </p>
             </section>
 
@@ -234,7 +234,7 @@ export default function PrivacyContent() {
                       ['Paystack', 'Payment processing (cards, Mobile Money)'],
                       ['Google Cloud / OpenRouter', 'AI language model inference'],
                       ['Railway', 'Cloud infrastructure hosting'],
-                      ['Google Analytics', 'Website traffic analytics (anonymized)'],
+                      ['Google Analytics', 'Optional website usage analytics, only with your consent'],
                     ].map(([provider, purpose], i) => (
                       <tr key={i} className="border-b border-neutral-100 last:border-0">
                         <td className="py-3 px-4 font-medium text-neutral-800">{provider}</td>
@@ -341,7 +341,7 @@ export default function PrivacyContent() {
                 ))}
               </div>
               <p className="text-[15px] text-neutral-700 leading-relaxed mt-4">
-                To exercise any of these rights, contact us at <strong>info@anasatech.com</strong>. We will respond within 30 days.
+                To exercise any of these rights, contact us at <strong>support@anasatech.com</strong>. We will respond within 30 days.
               </p>
             </section>
 
@@ -408,7 +408,7 @@ export default function PrivacyContent() {
                 <p className="text-base font-medium text-black">Kintari Technologies Limited</p>
                 <p className="text-sm text-neutral-500 mt-0.5">Trading as Anasatech</p>
                 <div className="mt-3 space-y-1">
-                  <p className="text-[15px] text-neutral-700">📧 info@anasatech.com</p>
+                  <p className="text-[15px] text-neutral-700">📧 support@anasatech.com</p>
                   <p className="text-[15px] text-neutral-700">📍 Accra, Ghana</p>
                 </div>
               </div>

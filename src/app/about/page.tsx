@@ -1,18 +1,22 @@
+import { pageMetadata } from '@/lib/seo';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import AboutContent from '@/components/sections/AboutContent';
 
-export const metadata = {
-  title: 'About | Anasatech',
-  description: 'Women-led innovation transforming African businesses with accessible, powerful software solutions.',
-};
+export const metadata = pageMetadata(
+  'About | Anasatech',
+  'Women-led innovation transforming African businesses with accessible, powerful software solutions.',
+  '/about',
+);
 
 export default function AboutPage() {
   return (
-    <main>
+    <>
       <Navbar />
-      <AboutContent />
+      <main id="main-content" tabIndex={-1}>
+        <AboutContent />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

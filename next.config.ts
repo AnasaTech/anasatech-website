@@ -1,7 +1,22 @@
 import type { NextConfig } from "next";
+import { resolvePublicConfig } from "./src/lib/public-config";
+import path from "node:path";
 
 const nextConfig: NextConfig = {
-  transpilePackages: ['gsap'],
+  outputFileTracingRoot: path.resolve(process.cwd()),
+  turbopack: { root: path.resolve(process.cwd()) },
+  env: (() => {
+    const config = resolvePublicConfig({ siteUrl: process.env.NEXT_PUBLIC_SITE_URL, signInUrl: process.env.NEXT_PUBLIC_SIGN_IN_URL, signUpUrl: process.env.NEXT_PUBLIC_SIGN_UP_URL }, process.env.NODE_ENV === 'production');
+    return { NEXT_PUBLIC_SITE_URL: config.siteUrl, NEXT_PUBLIC_SIGN_IN_URL: config.signInUrl, NEXT_PUBLIC_SIGN_UP_URL: config.signUpUrl };
+  })(),
+  async headers() {
+    return [{ source: '/:path*', headers: [
+      { key: 'X-Content-Type-Options', value: 'nosniff' },
+      { key: 'X-Frame-Options', value: 'DENY' },
+      { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+      { key: 'Content-Security-Policy', value: "frame-ancestors 'none'; base-uri 'self'; object-src 'none'" },
+    ] }];
+  },
   images: {
     remotePatterns: [
       {

@@ -1,48 +1,50 @@
 'use client';
 
 import { useState } from 'react';
-import Image, { ImageProps } from 'next/image';
+import Image, { type ImageProps } from 'next/image';
 
 interface LoadingImageProps extends ImageProps {
   wrapperClassName?: string;
 }
 
-export default function LoadingImage({ wrapperClassName = '', className = '', onLoad, fill, ...props }: LoadingImageProps) {
-  const [loaded, setLoaded] = useState(false);
-
-  // For fill images, don't add a wrapper — render inline with shimmer as sibling
-  if (fill) {
-    return (
-      <>
-        {!loaded && (
-          <div className="absolute inset-0 bg-neutral-200 animate-pulse z-[1]" />
-        )}
-        <Image
-          {...props}
-          fill
-          className={`${className} transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'}`}
-          onLoad={(e) => {
-            setLoaded(true);
-            if (onLoad) onLoad(e);
-          }}
-        />
-      </>
-    );
-  }
-
-  return (
-    <div className={`relative overflow-hidden ${wrapperClassName}`}>
-      {!loaded && (
-        <div className="absolute inset-0 bg-neutral-200 animate-pulse" />
-      )}
+/** Images are visible in server HTML; a script failure must not hide product screenshots. */
+export default function LoadingImage({
+  wrapperClassName = '',
+  className = '',
+  onError,
+  fill,
+  ...props
+}: LoadingImageProps) {
+  const [failedSource, setFailedSource] = useState<ImageProps['src'] | null>(null);
+  const image =
+    failedSource === props.src ? (
+      <div
+        role="img"
+        aria-label={props.alt}
+        className={`flex items-center justify-center bg-neutral-100 p-4 text-center text-sm text-neutral-600 ${fill ? 'absolute inset-0' : 'w-full'}`}
+        style={
+          !fill && props.width && props.height
+            ? { aspectRatio: `${Number(props.width)} / ${Number(props.height)}` }
+            : undefined
+        }
+      >
+        {props.alt}
+      </div>
+    ) : (
       <Image
         {...props}
-        className={`${className} transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'}`}
-        onLoad={(e) => {
-          setLoaded(true);
-          if (onLoad) onLoad(e);
+        alt={props.alt}
+        fill={fill}
+        className={className}
+        onError={(event) => {
+          setFailedSource(props.src);
+          onError?.(event);
         }}
       />
-    </div>
+    );
+  return fill ? (
+    image
+  ) : (
+    <div className={`relative overflow-hidden ${wrapperClassName}`}>{image}</div>
   );
 }

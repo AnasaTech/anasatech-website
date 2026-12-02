@@ -23,25 +23,25 @@ export default function PaymentBanner() {
   return (
     <section className="py-8 md:py-10 px-4 sm:px-6 md:px-8 bg-[#f8f8f8] border-y border-neutral-200">
       <div className="mx-auto max-w-7xl">
-        <div className="flex flex-col items-center gap-5 md:flex-row md:justify-between md:gap-6">
+        <div className="flex flex-col items-center gap-5 lg:flex-row lg:justify-between lg:gap-6">
           {/* Headline */}
-          <div className="text-center md:text-left shrink-0">
+          <div className="text-center lg:text-left">
             <p className="text-sm font-medium text-neutral-900">
-              Accept payments your way
+              Serve customers their way. Keep payments in view.
             </p>
             <p className="text-xs text-neutral-500 mt-0.5">
-              Cash, Mobile Money, and cards — all tracked automatically.
+              Record cash, mobile money and card payments alongside your sales.
             </p>
           </div>
 
           {/* Payment option logos - responsive grid on mobile, flex on desktop */}
-          <div className="grid grid-cols-6 gap-2 w-full max-w-[360px] md:flex md:items-center md:gap-5 md:max-w-none md:w-auto">
+          <div className="grid grid-cols-6 gap-2 w-full max-w-[360px] lg:flex lg:items-center lg:gap-5 lg:max-w-none lg:w-auto">
             {paymentOptions.map((option) => (
               <div
                 key={option.label}
                 className={`aspect-square rounded-xl bg-white flex items-center justify-center overflow-hidden ${
                   option.type === 'cash' ? 'p-2.5' : 'smaller' in option && option.smaller ? 'p-3 md:p-4' : 'p-1.5 md:p-2.5'
-                } md:w-16 md:h-16`}
+                } lg:w-16 lg:h-16`}
               >
                 {option.type === 'cash' ? (
                   <CashIcon />

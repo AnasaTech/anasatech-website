@@ -1,5 +1,7 @@
 'use client';
 
+import { publicConfig } from '@/lib/public-config';
+
 import { motion, useReducedMotion } from 'framer-motion';
 import LoadingImage from '@/components/ui/LoadingImage';
 import { HiLightBulb, HiHeart, HiChartBar, HiUserGroup } from 'react-icons/hi2';
@@ -10,7 +12,7 @@ export default function AboutContent() {
   const fadeUp = shouldReduceMotion
     ? {}
     : {
-        initial: { opacity: 0, y: 32 },
+        initial: false as const,
         whileInView: { opacity: 1, y: 0 },
         viewport: { once: true, margin: '-80px' },
       };
@@ -56,7 +58,7 @@ export default function AboutContent() {
                 We&apos;re a women-led company building tools that help African entrepreneurs thrive — offline-first, mobile money native, multi-branch from day one.
               </p>
               <a
-                href={process.env.NEXT_PUBLIC_SIGN_IN_URL || "https://luxeai.anasatech.com"}
+                href={publicConfig.signInUrl}
                 className="inline-flex items-center gap-2 bg-black text-white text-sm font-medium px-6 py-3 rounded-full hover:bg-neutral-800 transition-colors"
               >
                 Get Started
@@ -139,7 +141,7 @@ export default function AboutContent() {
                 We believe that when women lead in tech, everyone benefits. Our products are built from the ground up with African markets in mind, creating opportunities for economic empowerment across the continent.
               </p>
               <p className="text-base text-neutral-600 leading-relaxed max-w-xl">
-                Beyond Luxe AI, we&apos;re building an interconnected ecosystem of AI-powered apps — Homerun for delivery management and Luxe Pulse for human resources. Together, these products will revolutionize how African businesses operate, giving every entrepreneur access to the same intelligent tools that power the world&apos;s best companies.
+                Beyond Luxe AI, we&apos;re building an interconnected ecosystem of AI-powered apps — Homerun for delivery management and Luxe HR for human resources. Together, these products will revolutionize how African businesses operate, giving every entrepreneur access to the same intelligent tools that power the world&apos;s best companies.
               </p>
             </div>
           </motion.div>

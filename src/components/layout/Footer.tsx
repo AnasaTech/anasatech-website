@@ -1,13 +1,19 @@
 'use client';
 
-import { useState } from 'react';
+import Link from 'next/link';
+
+import { publicConfig } from '@/lib/public-config';
+
+import { useState, useRef, useCallback } from 'react';
+import { useModalFocus } from '@/hooks/use-modal-focus';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 
 function ComingSoonModal({ product, onClose }: { product: string; onClose: () => void }) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useModalFocus(true, dialogRef, onClose);
   const descriptions: Record<string, string> = {
     Homerun: 'Homerun is our upcoming delivery management platform. Smart routing, live tracking, and effortless dispatch — giving your customers the delivery experience they deserve. Coming in a few months.',
-    'Pulse AI': 'Pulse AI is our upcoming human resource platform. From scheduling and attendance to payroll and performance — manage your workforce smarter with AI. Coming in a few months.',
   };
 
   return (
@@ -20,11 +26,16 @@ function ComingSoonModal({ product, onClose }: { product: string; onClose: () =>
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
       <motion.div
         className="relative bg-white rounded-2xl p-8 max-w-md w-full shadow-2xl"
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="coming-soon-title"
+        tabIndex={-1}
         initial={{ scale: 0.95, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.95, opacity: 0 }}
       >
-        <h3 className="text-xl font-semibold text-black mb-2">{product}</h3>
+        <h3 id="coming-soon-title" className="text-xl font-semibold text-black mb-2">{product}</h3>
         <span className="inline-block text-[11px] font-medium text-white bg-black px-3 py-1 rounded-full mb-4">Coming Soon</span>
         <p className="text-sm text-neutral-600 leading-relaxed mb-6">{descriptions[product]}</p>
         <button
@@ -40,8 +51,9 @@ function ComingSoonModal({ product, onClose }: { product: string; onClose: () =>
 
 export default function Footer() {
   const [modalProduct, setModalProduct] = useState<string | null>(null);
+  const closeModal = useCallback(() => setModalProduct(null), []);
 
-  const signInUrl = process.env.NEXT_PUBLIC_SIGN_IN_URL || 'https://luxeai.anasatech.com';
+  const signInUrl = publicConfig.signInUrl;
 
   return (
     <>
@@ -57,11 +69,11 @@ export default function Footer() {
                 </span>
               </div>
               <div className="mt-4 text-xs text-neutral-400 leading-relaxed">
-                <p>Anasatech Ltd</p>
+                <p>Anasatech</p>
                 <p>Accra, Ghana</p>
               </div>
               <p className="mt-6 text-xs text-neutral-500">
-                © {new Date().getFullYear()} Anasatech Ltd. All rights reserved.
+                © {new Date().getFullYear()} Anasatech. All rights reserved.
               </p>
             </div>
 
@@ -71,8 +83,8 @@ export default function Footer() {
               <div>
                 <h4 className="text-[11px] font-medium tracking-[0.15em] uppercase text-neutral-400 mb-4">Support</h4>
                 <ul className="space-y-2">
-                  <li><a href="mailto:info@anasatech.com" className="text-xs text-neutral-300 hover:text-white transition-colors">info@anasatech.com</a></li>
-                  <li><a href="#cta" className="text-xs text-neutral-300 hover:text-white transition-colors">Contact Sales</a></li>
+                  <li><Link href="mailto:support@anasatech.com" className="text-xs text-neutral-300 hover:text-white transition-colors">support@anasatech.com</Link></li>
+                  <li><Link href="/#cta" className="text-xs text-neutral-300 hover:text-white transition-colors">Contact Sales</Link></li>
                 </ul>
               </div>
 
@@ -80,9 +92,9 @@ export default function Footer() {
               <div>
                 <h4 className="text-[11px] font-medium tracking-[0.15em] uppercase text-neutral-400 mb-4">Products</h4>
                 <ul className="space-y-2">
-                  <li><a href={signInUrl} className="text-xs text-neutral-300 hover:text-white transition-colors">Luxe AI</a></li>
+                  <li><Link href={signInUrl} className="text-xs text-neutral-300 hover:text-white transition-colors">Luxe AI</Link></li>
+                  <li><Link href={signInUrl} className="text-xs text-neutral-300 hover:text-white transition-colors">Luxe HR</Link></li>
                   <li><button type="button" onClick={() => setModalProduct('Homerun')} className="text-sm text-neutral-300 hover:text-white transition-colors cursor-pointer">Homerun</button></li>
-                  <li><button type="button" onClick={() => setModalProduct('Pulse AI')} className="text-sm text-neutral-300 hover:text-white transition-colors cursor-pointer">Pulse AI</button></li>
                 </ul>
               </div>
 
@@ -90,8 +102,8 @@ export default function Footer() {
               <div>
                 <h4 className="text-[11px] font-medium tracking-[0.15em] uppercase text-neutral-400 mb-4">AI</h4>
                 <ul className="space-y-2">
-                  <li><a href="/ai-chat" className="text-xs text-neutral-300 hover:text-white transition-colors">AI Chat</a></li>
-                  <li><a href="/intelligence" className="text-xs text-neutral-300 hover:text-white transition-colors">Intelligence</a></li>
+                  <li><Link href="/ai-chat" className="text-xs text-neutral-300 hover:text-white transition-colors">AI Chat</Link></li>
+                  <li><Link href="/intelligence" className="text-xs text-neutral-300 hover:text-white transition-colors">Intelligence</Link></li>
                 </ul>
               </div>
 
@@ -99,8 +111,8 @@ export default function Footer() {
               <div>
                 <h4 className="text-[11px] font-medium tracking-[0.15em] uppercase text-neutral-400 mb-4">Company</h4>
                 <ul className="space-y-2">
-                  <li><a href="/about" className="text-xs text-neutral-300 hover:text-white transition-colors">About Anasatech</a></li>
-                  <li><a href="/careers" className="text-xs text-neutral-300 hover:text-white transition-colors">Careers</a></li>
+                  <li><Link href="/about" className="text-xs text-neutral-300 hover:text-white transition-colors">About Anasatech</Link></li>
+                  <li><Link href="/careers" className="text-xs text-neutral-300 hover:text-white transition-colors">Careers</Link></li>
                 </ul>
               </div>
 
@@ -108,8 +120,9 @@ export default function Footer() {
               <div>
                 <h4 className="text-[11px] font-medium tracking-[0.15em] uppercase text-neutral-400 mb-4">Policy</h4>
                 <ul className="space-y-2">
-                  <li><a href="/privacy" className="text-xs text-neutral-300 hover:text-white transition-colors">Privacy Policy</a></li>
-                  <li><a href="/terms" className="text-xs text-neutral-300 hover:text-white transition-colors">Terms of Service</a></li>
+                  <li><Link href="/privacy" className="text-xs text-neutral-300 hover:text-white transition-colors">Privacy Policy</Link></li>
+                  {/^G-[A-Z0-9]{6,}$/.test(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || '') && <li><button type="button" onClick={() => window.dispatchEvent(new Event('luxe:privacy-choices'))} className="text-xs text-neutral-300 hover:text-white">Privacy choices</button></li>}
+                  <li><Link href="/terms" className="text-xs text-neutral-300 hover:text-white transition-colors">Terms of Service</Link></li>
                 </ul>
               </div>
             </div>
@@ -120,7 +133,7 @@ export default function Footer() {
       {/* Coming Soon Modal */}
       <AnimatePresence>
         {modalProduct && (
-          <ComingSoonModal product={modalProduct} onClose={() => setModalProduct(null)} />
+          <ComingSoonModal product={modalProduct} onClose={closeModal} />
         )}
       </AnimatePresence>
     </>

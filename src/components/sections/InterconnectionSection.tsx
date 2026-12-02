@@ -2,18 +2,16 @@
 
 import { motion, useReducedMotion } from 'framer-motion';
 import LoadingImage from '@/components/ui/LoadingImage';
-import { HiSparkles, HiTruck, HiUserGroup } from 'react-icons/hi2';
 
 export default function InterconnectionSection() {
   const shouldReduceMotion = useReducedMotion();
 
-  const fadeUp = shouldReduceMotion
-    ? {}
-    : {
-        initial: { opacity: 0, y: 32 },
-        whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, margin: '-80px' },
-      };
+  const fadeUp = {
+    initial: false as const,
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, margin: '-80px' },
+    ...(shouldReduceMotion ? { animate: { opacity: 1, y: 0 }, transition: { duration: 0 } } : {}),
+  };
 
   return (
     <section
@@ -28,7 +26,7 @@ export default function InterconnectionSection() {
           {...fadeUp}
         >
           <span className="text-xs font-medium tracking-[0.15em] uppercase text-blue-600 bg-blue-50 px-4 py-1.5 rounded-full">
-            3 Apps. 1 Powerful Ecosystem.
+            Support for what comes next
           </span>
         </motion.div>
 
@@ -39,11 +37,12 @@ export default function InterconnectionSection() {
           {...fadeUp}
         >
           <h2 className="text-2xl sm:text-3xl md:text-[36px] text-black leading-[1.2] font-normal">
-            Three Powerful Apps.<br />
-            One <span className="text-blue-600">Connected</span> Advantage.
+            Start with clarity.<br />
+            Make room for <span className="text-blue-600">what&apos;s next.</span>
           </h2>
           <p className="mt-5 text-base md:text-lg text-neutral-500 leading-relaxed max-w-lg mx-auto">
-            When Luxe AI, Homerun, and Pulse AI work together, your business runs smarter, faster, and stronger.
+            Start with sales and stock in Luxe AI. Explore tools for your team with Luxe HR,
+            and see what we&apos;re building for deliveries with Homerun.
           </p>
         </motion.div>
 
@@ -53,7 +52,7 @@ export default function InterconnectionSection() {
           transition={{ duration: 0.7, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
           {...fadeUp}
         >
-          <div className="relative grid grid-cols-1 lg:grid-cols-[5fr_2fr_5fr] gap-4 lg:gap-0 items-stretch">
+          <div className="relative grid grid-cols-1 lg:grid-cols-[5fr_2fr_5fr] gap-4 lg:gap-0 items-start">
             {/* SVG connection lines overlay - desktop only */}
             <svg className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
               <style>{`@keyframes dashFlow { from { stroke-dashoffset: 20; } to { stroke-dashoffset: 0; } } .dash-animate { animation: dashFlow 1.2s linear infinite; }`}</style>
@@ -70,11 +69,14 @@ export default function InterconnectionSection() {
               <div className="flex items-center gap-3 mb-4">
                 <div>
                   <h3 className="text-xl font-semibold text-black">Luxe AI</h3>
-                  <p className="text-sm text-neutral-600">AI-Driven ERP</p>
+                  <p className="text-sm text-neutral-600">POS &amp; business management</p>
                 </div>
+                <span className="text-[11px] font-medium text-white bg-green-600 px-3 py-1 rounded-full ml-auto">
+                  Live
+                </span>
               </div>
               <p className="text-base text-neutral-700 leading-relaxed mb-5">
-                Manage your entire business from finance and inventory to sales and customer data with AI-powered insights.
+                Keep sales, stock, expenses and reports in view across your companies and branches.
               </p>
               <div className="flex flex-wrap gap-2 mb-6">
                 {['Finance', 'Inventory', 'Sales', 'Analytics', 'Operations'].map((tag) => (
@@ -96,10 +98,10 @@ export default function InterconnectionSection() {
             </div>
 
             {/* Center column - Data Sync circle only */}
-            <div className="hidden lg:flex items-center justify-center">
+            <div className="hidden lg:flex items-center justify-center self-stretch">
               <motion.div
                 className="w-20 h-20 rounded-full bg-blue-600 flex items-center justify-center"
-                initial={{ scale: 0 }}
+                initial={false}
                 whileInView={{ scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: 0.3 }}
@@ -131,7 +133,7 @@ export default function InterconnectionSection() {
                   </span>
                 </div>
                 <p className="text-base text-neutral-700 leading-relaxed mb-3">
-                  Streamline your last-mile deliveries, track in real-time, and keep your customers happy, every time.
+                  We&apos;re building tools to help businesses follow deliveries from dispatch to the customer.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {['Route Optimization', 'Live Tracking', 'Proof of Delivery', 'Analytics'].map((tag) => (
@@ -147,26 +149,36 @@ export default function InterconnectionSection() {
                 <div className="w-px h-4 border-l-2 border-dashed border-neutral-300" />
               </div>
 
-              {/* Luxe Pulse */}
-              <div className="bg-[#f3f3f3] rounded-2xl p-5 md:p-6 border border-neutral-100 flex-1">
+              {/* Luxe HR */}
+              <div className="bg-[#f3f3f3] rounded-2xl p-5 md:p-6 border border-neutral-100 flex-1 flex flex-col">
                 <div className="flex items-center gap-3 mb-4">
                 <div>
-                  <h3 className="text-xl font-semibold text-black">Luxe Pulse</h3>
+                  <h3 className="text-xl font-semibold text-black">Luxe HR</h3>
                   <p className="text-sm text-neutral-600">Human Resource Platform</p>
                 </div>
-                  <span className="text-[11px] font-medium text-white bg-black px-3 py-1 rounded-full ml-auto">
-                    Soon
+                  <span className="text-[11px] font-medium text-white bg-green-600 px-3 py-1 rounded-full ml-auto">
+                    Live
                   </span>
                 </div>
                 <p className="text-base text-neutral-700 leading-relaxed mb-3">
-                  Empower your people. From scheduling to payroll, manage your workforce smarter with AI.
+                  Give your team a clearer working day with tools for scheduling, attendance and payroll.
                 </p>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2 mb-4">
                   {['Scheduling', 'Payroll', 'Performance', 'Attendance'].map((tag) => (
                     <span key={tag} className="text-sm text-black bg-white px-3 py-1.5 rounded-full">
                       {tag}
                     </span>
                   ))}
+                </div>
+                {/* HR image */}
+                <div className="mt-auto rounded-2xl overflow-hidden">
+                  <LoadingImage
+                    src="/hr.png"
+                    alt="Luxe HR HR interface"
+                    width={600}
+                    height={400}
+                    className="w-full h-auto rounded-2xl ml-[-2px] scale-[1.01]"
+                  />
                 </div>
               </div>
             </div>
@@ -179,7 +191,7 @@ export default function InterconnectionSection() {
           transition={{ duration: 0.6, delay: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
           {...fadeUp}
         >
-          ✦ Different apps. One ecosystem. Infinite possibilities. <span className="text-blue-600 font-medium">This is how you grow.</span>
+          Your ambitions can grow. <span className="text-blue-600 font-medium">Keep a familiar place to manage them.</span>
         </motion.p>
       </div>
     </section>

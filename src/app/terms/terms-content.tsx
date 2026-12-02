@@ -351,7 +351,7 @@ export default function TermsContent() {
                 These Terms are governed by the laws of the <strong>Republic of Ghana</strong>. Any disputes arising from or relating to these Terms or the Service shall be submitted to the exclusive jurisdiction of the <strong>courts of Ghana</strong>.
               </p>
               <p className="text-[15px] text-neutral-700 leading-relaxed">
-                Before filing any formal dispute, you agree to attempt to resolve the matter by contacting us at info@anasatech.com. We will make reasonable efforts to resolve disputes informally within 30 days.
+                Before filing any formal dispute, you agree to attempt to resolve the matter by contacting us at support@anasatech.com. We will make reasonable efforts to resolve disputes informally within 30 days.
               </p>
             </section>
 
@@ -365,7 +365,7 @@ export default function TermsContent() {
                 <p className="text-base font-medium text-black">Kintari Technologies Limited</p>
                 <p className="text-sm text-neutral-500 mt-0.5">Trading as Anasatech</p>
                 <div className="mt-3 space-y-1">
-                  <p className="text-[15px] text-neutral-700">📧 info@anasatech.com</p>
+                  <p className="text-[15px] text-neutral-700">📧 support@anasatech.com</p>
                   <p className="text-[15px] text-neutral-700">📍 Accra, Ghana</p>
                 </div>
               </div>

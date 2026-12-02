@@ -19,12 +19,12 @@ const useCases: UseCase[] = [
   {
     id: 'customer-app',
     tab: 'Customer Experience',
-    headline: 'Your Customers Order From Anywhere',
+    headline: 'Stay within reach of your customers',
     points: [
       { icon: <HiQrCode className="w-5 h-5" />, text: 'One QR scan opens your full catalog — no app download' },
       { icon: <HiDevicePhoneMobile className="w-5 h-5" />, text: 'Customers browse, customize, and order from their phone' },
       { icon: <HiClock className="w-5 h-5" />, text: 'Reduce wait times and serve more customers per hour' },
-      { icon: <HiShoppingBag className="w-5 h-5" />, text: 'AI recommends items based on past orders — increasing average order value' },
+      { icon: <HiShoppingBag className="w-5 h-5" />, text: 'Give returning customers a familiar place to browse and order again' },
     ],
     image: '/customer-ordering.png',
     imageAlt: 'Happy customer ordering from their phone at home using Luxe AI',
@@ -36,9 +36,9 @@ const useCases: UseCase[] = [
     headline: 'Run Every Branch Like Your Best One',
     points: [
       { icon: <HiChartBar className="w-5 h-5" />, text: 'Real-time sales tracking across all your locations' },
-      { icon: <HiCube className="w-5 h-5" />, text: 'Smart inventory keeps stock levels balanced everywhere' },
-      { icon: <HiBuildingOffice2 className="w-5 h-5" />, text: 'Offline-first POS keeps operations running at all times' },
-      { icon: <HiLightBulb className="w-5 h-5" />, text: 'AI insights surface issues before they impact service' },
+      { icon: <HiCube className="w-5 h-5" />, text: 'Follow stock levels and transfers to plan each branch\'s next restock' },
+      { icon: <HiBuildingOffice2 className="w-5 h-5" />, text: 'Switch between separate companies and the branches within each business' },
+      { icon: <HiLightBulb className="w-5 h-5" />, text: 'Review sales, returns and expenses to see what needs your attention' },
     ],
     image: '/shop-operations.png',
     imageAlt: 'African shop owner managing sales of phones and laptops with Luxe AI',
@@ -47,12 +47,12 @@ const useCases: UseCase[] = [
   {
     id: 'payments',
     tab: 'Payments',
-    headline: 'Accept Payment From Every Channel',
+    headline: 'Know what has been paid and what is still due',
     points: [
       { icon: <HiBanknotes className="w-5 h-5" />, text: 'Cash, mobile money, and card — all in one checkout' },
       { icon: <HiDevicePhoneMobile className="w-5 h-5" />, text: 'MTN MoMo, Telecel Cash, and more integrated natively' },
       { icon: <HiCreditCard className="w-5 h-5" />, text: 'Credit sales let customers pay part now or pay later' },
-      { icon: <HiChartBar className="w-5 h-5" />, text: 'Real-time payment analytics and daily settlement reports' },
+      { icon: <HiChartBar className="w-5 h-5" />, text: 'Review recorded payments and outstanding balances alongside your orders' },
     ],
     image: '/dashboard.png',
     imageAlt: 'Luxe AI payment dashboard showing multiple payment channels',
@@ -114,13 +114,13 @@ export default function UseCasesSection() {
             Built for how African businesses work
           </h2>
           <p className="text-base md:text-lg text-neutral-500 leading-relaxed max-w-lg">
-            From operations to payments — tools designed for real business scenarios.
+            Serve the next customer, check another company or review the day. Keep your businesses close, wherever you work.
           </p>
           <a
-            href={process.env.NEXT_PUBLIC_SIGN_IN_URL || "https://luxeai.anasatech.com"}
+            href="#cta"
             className="inline-flex items-center gap-3 bg-white text-black text-base font-medium pl-7 pr-3 py-2.5 rounded-full hover:bg-neutral-100 transition-colors border border-neutral-200"
           >
-            Get Started
+            Request a demo
             <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-black text-white">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
@@ -151,7 +151,7 @@ export default function UseCasesSection() {
         <AnimatePresence mode="wait">
           <motion.div
             key={activeCase.id}
-            initial={{ opacity: 0, y: 10 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.3 }}

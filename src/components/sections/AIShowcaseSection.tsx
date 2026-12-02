@@ -17,28 +17,30 @@ interface Conversation {
 
 const conversations: Conversation[] = [
   {
-    title: 'Sales Intelligence',
+    title: 'Understand the day',
     messages: [
-      { sender: 'user', text: 'What were my best selling products last week?' },
-      { sender: 'ai', text: 'Your top 3 last week:\n1. iPhone 15 Pro Max Screen — 47 units (GHC 14,100)\n2. Samsung A54 Screen — 38 units (GHC 7,600)\n3. iPhone 14 Screen — 31 units (GHC 6,200)\n\nOsu branch led with 52% of total sales.' },
-      { sender: 'user', text: 'Which branch is underperforming?' },
-      { sender: 'ai', text: 'Kumasi branch is 34% below average this week. Foot traffic dropped on Tuesday-Thursday. Consider running a promotion or adjusting staff hours.' },
+      { sender: 'user', text: 'How did sales go today?' },
+      { sender: 'ai', text: 'In this example, recorded sales are GHS 9,840 and processed returns are GHS 240. That leaves net sales of GHS 9,600.' },
+      { sender: 'user', text: 'Which products sold the most?' },
+      { sender: 'ai', text: 'Your leading products by quantity in this sample are bottled water, fruit juice and biscuits. You can review the sales report for the item-by-item breakdown.' },
     ],
   },
   {
-    title: 'Customer Retention',
+    title: 'Know what needs restocking',
     messages: [
-      { sender: 'ai', text: 'Hi Ama! It\'s been 3 weeks since your last visit to Babebox. We noticed your favorite Pampers Size 3 is back in stock. Would you like us to set some aside for you?', label: 'WhatsApp to Customer' },
-      { sender: 'user', text: 'Oh yes please! I\'ll come by tomorrow afternoon.' },
-      { sender: 'ai', text: 'Done! I\'ve reserved 2 packs of Pampers Size 3 for you. See you tomorrow, Ama. Have a wonderful evening!' },
+      { sender: 'user', text: 'Which items are below their minimum stock level?' },
+      { sender: 'ai', text: 'In this sample, bottled water has 4 units left against a minimum of 10. Fruit juice has 3 against a minimum of 8.' },
+      { sender: 'user', text: 'What should I look at before ordering more?' },
+      { sender: 'ai', text: 'Review recent sales and stock in your other branches, then decide whether to arrange a transfer or a new purchase.' },
     ],
   },
   {
-    title: 'Inventory Management',
+    title: 'Keep branches in view',
     messages: [
-      { sender: 'ai', text: 'Good morning! 3 items are running critically low:\n\n• iPhone 15 Screen — 2 left (avg. 8/week)\n• Samsung A54 Screen — 3 left\n• iPhone 14 Screen — 1 left\n\nShall I create a purchase order for ScreenWorld Supplies?' },
-      { sender: 'user', text: 'Yes, order 20 iPhone 15, 15 Samsung A54, and 12 iPhone 14 screens.' },
-      { sender: 'ai', text: 'Purchase order #PO-2847 created and emailed to ScreenWorld Supplies.\n\n• iPhone 15 Screen x 20\n• Samsung A54 Screen x 15\n• iPhone 14 Screen x 12\n\nTotal: GHC 8,460. Supplier confirmed receipt.' },
+      { sender: 'user', text: 'Show me sales by branch for this company.' },
+      { sender: 'ai', text: 'In this example, Main Branch recorded GHS 5,800 in net sales and Circle Branch recorded GHS 3,800, for a company total of GHS 9,600.' },
+      { sender: 'user', text: 'Can I look into Circle Branch?' },
+      { sender: 'ai', text: 'Yes. Open its sales report to review orders, products and returns for the period you want to understand.' },
     ],
   },
 ];
@@ -62,7 +64,7 @@ function UserAvatar() {
 export default function AIShowcaseSection() {
   const shouldReduceMotion = useReducedMotion();
   const [convoIndex, setConvoIndex] = useState(0);
-  const [visibleMessages, setVisibleMessages] = useState(0);
+  const [visibleMessages, setVisibleMessages] = useState(conversations[0].messages.length);
   const [typedText, setTypedText] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
@@ -71,10 +73,7 @@ export default function AIShowcaseSection() {
   const currentMessage = currentConvo.messages[visibleMessages];
 
   useEffect(() => {
-    if (shouldReduceMotion) {
-      setVisibleMessages(currentConvo.messages.length);
-      return;
-    }
+    if (shouldReduceMotion) return;
 
     if (visibleMessages >= currentConvo.messages.length) {
       // All messages shown, wait then move to next conversation
@@ -88,8 +87,8 @@ export default function AIShowcaseSection() {
 
     // Type out current message character by character
     const msg = currentConvo.messages[visibleMessages];
-    setIsTyping(true);
-    setTypedText('');
+    const start = setTimeout(() => { setIsTyping(true); setTypedText(''); }, 0);
+    let advance: ReturnType<typeof setTimeout> | undefined;
     let charIndex = 0;
 
     intervalRef.current = setInterval(() => {
@@ -100,24 +99,25 @@ export default function AIShowcaseSection() {
         if (intervalRef.current) clearInterval(intervalRef.current);
         setIsTyping(false);
         // Wait before showing next message
-        setTimeout(() => {
+        advance = setTimeout(() => {
           setVisibleMessages((prev) => prev + 1);
         }, 800);
       }
     }, 20);
 
     return () => {
+      clearTimeout(start);
+      clearTimeout(advance);
       if (intervalRef.current) clearInterval(intervalRef.current);
     };
   }, [visibleMessages, convoIndex, currentConvo.messages, shouldReduceMotion]);
 
-  const fadeUp = shouldReduceMotion
-    ? {}
-    : {
-        initial: { opacity: 0, y: 32 },
-        whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, margin: '-80px' },
-      };
+  const fadeUp = {
+    initial: false as const,
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, margin: '-80px' },
+    ...(shouldReduceMotion ? { animate: { opacity: 1, y: 0 }, transition: { duration: 0 } } : {}),
+  };
 
   return (
     <section className="relative py-10 md:py-14 lg:py-16 px-4 sm:px-6 md:px-8 overflow-hidden" style={{ backgroundColor: '#0a0a0a' }}>
@@ -134,14 +134,15 @@ export default function AIShowcaseSection() {
           {...fadeUp}
         >
           <span className="inline-block text-xs font-medium tracking-[0.15em] uppercase text-blue-400 mb-4">
-            AI For Business
+            Ask in everyday language
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-[48px] text-white leading-[1.1] font-medium">
-            Your AI that actually works.
+            A clearer answer to your next question.
           </h2>
-          <p className="mt-4 text-sm md:text-base text-neutral-500 leading-relaxed max-w-lg mx-auto">
-            From sales insights to customer retention to purchase orders — watch it in action.
+          <p className="mt-4 text-sm md:text-base text-neutral-400 leading-relaxed max-w-lg mx-auto">
+            Start with the questions already on your mind about sales, stock and the company you&apos;re managing.
           </p>
+          <p className="mt-4 text-xs text-blue-300">Illustrative conversations with sample data. These are not live customer records.</p>
         </motion.div>
 
         {/* Chat area - directly on section */}
@@ -155,7 +156,7 @@ export default function AIShowcaseSection() {
             <div className="h-px flex-1 bg-gradient-to-r from-transparent to-white/[0.1]" />
             <motion.span
               key={convoIndex}
-              initial={{ opacity: 0, y: 10 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               className="text-xs font-medium tracking-wide uppercase text-neutral-400"
@@ -167,7 +168,7 @@ export default function AIShowcaseSection() {
 
           {/* Messages */}
           <div className="h-[380px] md:h-[420px] flex flex-col justify-end space-y-4 overflow-hidden">
-            {currentConvo.messages.slice(0, visibleMessages).map((msg, idx) => (
+            {currentConvo.messages.slice(0, shouldReduceMotion ? currentConvo.messages.length : visibleMessages).map((msg, idx) => (
               <div key={`${convoIndex}-${idx}`} className={`flex items-start gap-3 ${msg.sender === 'user' ? 'flex-row-reverse' : ''}`}>
                 {msg.sender === 'ai' ? <AIAvatar /> : <UserAvatar />}
                 <div className={`max-w-[80%] rounded-2xl px-4 py-3 ${
@@ -199,7 +200,7 @@ export default function AIShowcaseSection() {
             {/* End-of-conversation branding */}
             {visibleMessages >= currentConvo.messages.length && (
               <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
+                initial={false}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5 }}
                 className="flex flex-col items-center py-6"
@@ -209,7 +210,7 @@ export default function AIShowcaseSection() {
                   <Image src="/luxe-ai-sphere.png" alt="Luxe AI" width={40} height={40} className="relative rounded-full w-full h-full object-cover" />
                 </div>
                 <p className="text-sm font-semibold text-white">Luxe AI</p>
-                <p className="text-xs text-neutral-500 mt-0.5">Intelligence that never sleeps.</p>
+                <p className="text-xs text-neutral-400 mt-0.5">More clarity for your next decision.</p>
               </motion.div>
             )}
           </div>
@@ -237,9 +238,9 @@ export default function AIShowcaseSection() {
           {...fadeUp}
         >
           {[
-            { title: 'AI Intelligence', desc: 'Ask anything in plain language.' },
-            { title: 'AI WhatsApp', desc: 'Manage stock via conversation.' },
-            { title: 'AI Retention', desc: 'Re-engage customers automatically.' },
+            { title: 'Sales clarity', desc: 'Explore recorded sales and returns.' },
+            { title: 'Stock questions', desc: 'See where stock needs attention.' },
+            { title: 'Company context', desc: 'Focus on the business you are managing.' },
           ].map((item) => (
             <div key={item.title} className="text-center">
               <h4 className="text-xs font-medium text-white">{item.title}</h4>

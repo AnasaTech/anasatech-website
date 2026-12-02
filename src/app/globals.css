@@ -157,44 +157,44 @@
    ============================================================ */
 
 @theme inline {
-  --color-primary-900: var(--color-primary-900);
-  --color-primary-800: var(--color-primary-800);
-  --color-primary-700: var(--color-primary-700);
-  --color-primary-600: var(--color-primary-600);
-  --color-primary-500: var(--color-primary-500);
-  --color-primary-400: var(--color-primary-400);
-  --color-primary-300: var(--color-primary-300);
-  --color-primary-200: var(--color-primary-200);
-  --color-primary-100: var(--color-primary-100);
-  --color-primary-50: var(--color-primary-50);
+  --color-primary-900: #1e3a8a;
+  --color-primary-800: #1e40af;
+  --color-primary-700: #1d4ed8;
+  --color-primary-600: #2563eb;
+  --color-primary-500: #3b82f6;
+  --color-primary-400: #60a5fa;
+  --color-primary-300: #93c5fd;
+  --color-primary-200: #bfdbfe;
+  --color-primary-100: #dbeafe;
+  --color-primary-50: #eff6ff;
 
-  --color-secondary-500: var(--color-secondary-500);
-  --color-secondary-400: var(--color-secondary-400);
-  --color-secondary-300: var(--color-secondary-300);
+  --color-secondary-500: #6366f1;
+  --color-secondary-400: #818cf8;
+  --color-secondary-300: #a5b4fc;
 
-  --color-accent-600: var(--color-accent-600);
-  --color-accent-500: var(--color-accent-500);
-  --color-accent-400: var(--color-accent-400);
-  --color-accent-300: var(--color-accent-300);
+  --color-accent-600: #d97706;
+  --color-accent-500: #f59e0b;
+  --color-accent-400: #fbbf24;
+  --color-accent-300: #fcd34d;
 
-  --color-neutral-900: var(--color-neutral-900);
-  --color-neutral-800: var(--color-neutral-800);
-  --color-neutral-700: var(--color-neutral-700);
-  --color-neutral-600: var(--color-neutral-600);
-  --color-neutral-500: var(--color-neutral-500);
-  --color-neutral-400: var(--color-neutral-400);
-  --color-neutral-300: var(--color-neutral-300);
-  --color-neutral-200: var(--color-neutral-200);
-  --color-neutral-100: var(--color-neutral-100);
-  --color-neutral-50: var(--color-neutral-50);
+  --color-neutral-900: #111827;
+  --color-neutral-800: #1f2937;
+  --color-neutral-700: #374151;
+  --color-neutral-600: #4b5563;
+  --color-neutral-500: #6b7280;
+  --color-neutral-400: #9ca3af;
+  --color-neutral-300: #d1d5db;
+  --color-neutral-200: #e5e7eb;
+  --color-neutral-100: #f3f4f6;
+  --color-neutral-50: #f9fafb;
 
-  --color-success: var(--color-success);
-  --color-warning: var(--color-warning);
-  --color-error: var(--color-error);
-  --color-info: var(--color-info);
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-info: #3b82f6;
 
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: var(--font-geist-mono), Consolas, monospace;
 }
 
 /* ============================================================
@@ -206,7 +206,9 @@ html {
 }
 
 body {
-  font-family: var(--font-sans);
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: var(--font-geist-mono), Consolas, monospace;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-size: var(--font-size-body);
   line-height: var(--line-height-body);
   letter-spacing: var(--tracking-body);
@@ -315,3 +317,5 @@ body {
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
+:focus-visible { outline: 2px solid #2563eb; outline-offset: 4px; }
